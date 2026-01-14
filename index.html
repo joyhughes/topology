@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topology Analyzer</title>
+  <link rel="stylesheet" href="/src/ts/styles.css">
+  <script src="/topology.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Topology Analyzer</h1>
+      <p class="subtitle">Compute genus and noncontractible systoles of 3D meshes</p>
+    </header>
+
+    <main>
+      <section class="upload-section">
+        <h2>Upload Mesh</h2>
+        <div id="drop-zone" class="drop-zone">
+          <div class="drop-zone-content">
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <p>Drag & drop a mesh file here</p>
+            <p class="file-types">Supported formats: STL, PLY, OBJ</p>
+            <span class="or-text">or</span>
+            <button class="browse-btn">Browse Files</button>
+          </div>
+        </div>
+        <input type="file" id="file-input" accept=".stl,.ply,.obj" hidden>
+      </section>
+
+      <section class="test-meshes-section">
+        <h2>Test Meshes</h2>
+        <div class="test-mesh-buttons">
+          <button class="test-mesh-btn" data-mesh="torus.stl">
+            <span class="mesh-name">Torus</span>
+            <span class="mesh-genus">Genus 1</span>
+          </button>
+          <button class="test-mesh-btn" data-mesh="double_torus.stl">
+            <span class="mesh-name">Double Torus</span>
+            <span class="mesh-genus">Genus 2</span>
+          </button>
+          <button class="test-mesh-btn" data-mesh="lopsided_torus.stl">
+            <span class="mesh-name">Lopsided Torus</span>
+            <span class="mesh-genus">Genus 1</span>
+          </button>
+          <button class="test-mesh-btn" data-mesh="teapot.stl">
+            <span class="mesh-name">Utah Teapot</span>
+            <span class="mesh-genus">Analyze</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="loading" class="loading-section hidden">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+      </section>
+
+      <section id="error" class="error-section hidden">
+        <h2>Error</h2>
+        <p id="error-message"></p>
+      </section>
+
+      <section id="results" class="results-section hidden">
+        <h2>Topology Analysis Results</h2>
+
+        <div class="results-grid">
+          <div class="result-card primary">
+            <h3>Topological Genus</h3>
+            <span id="genus-value" class="large-value">0</span>
+            <p class="result-description">Number of "handles" on the surface</p>
+          </div>
+
+          <div class="result-card">
+            <h3>Euler Characteristic</h3>
+            <span id="euler-value" class="medium-value">0</span>
+            <p class="result-description">V - E + F</p>
+          </div>
+
+          <div class="result-card">
+            <h3>Mesh Statistics</h3>
+            <div class="stat-grid">
+              <div class="stat">
+                <span class="stat-label">Vertices</span>
+                <span id="vertices-value" class="stat-value">0</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Edges</span>
+                <span id="edges-value" class="stat-value">0</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Faces</span>
+                <span id="faces-value" class="stat-value">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <h3>Surface Properties</h3>
+            <div class="property-grid">
+              <div class="property">
+                <span class="property-label">Boundary Loops</span>
+                <span id="boundary-value" class="property-value">0</span>
+              </div>
+              <div class="property">
+                <span class="property-label">Connected Components</span>
+                <span id="components-value" class="property-value">0</span>
+              </div>
+              <div class="property">
+                <span class="property-label">Is Closed</span>
+                <span id="closed-value" class="property-value">-</span>
+              </div>
+              <div class="property">
+                <span class="property-label">Is Orientable</span>
+                <span id="orientable-value" class="property-value">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="systoles-section">
+          <h3>Noncontractible Systoles</h3>
+          <p class="systoles-description">
+            Shortest cycles that cannot be continuously shrunk to a point on the surface.
+          </p>
+          <div id="systoles-list" class="systoles-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Built with <a href="https://www.cgal.org/" target="_blank">CGAL</a> and
+        <a href="https://emscripten.org/" target="_blank">Emscripten</a>
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/ts/main.ts"></script>
+</body>
+</html>

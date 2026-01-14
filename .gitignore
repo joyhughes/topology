@@ -1,0 +1,42 @@
+# Build directories
+build/
+dist/
+
+# Dependencies
+node_modules/
+
+# Generated WASM files (keep in repo for deployment)
+# public/topology.wasm
+# public/topology.js
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local environment
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Compiled files
+*.o
+*.a
+*.so
+*.dylib
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+build-native/
